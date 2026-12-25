@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ur">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R-S-M-S Parent App</title>
+<meta name="theme-color" content="#0b1e3a">
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+         background:#eef3f9; color:#0f172a; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:18px; }
+  .card { background:#fff; width:100%; max-width:430px; border-radius:24px; padding:28px 22px;
+          box-shadow:0 14px 40px rgba(11,30,58,.18); text-align:center; }
+  .badge { width:74px; height:74px; margin:0 auto 14px; border-radius:20px; background:#0b1e3a; color:#fbbf24;
+           display:flex; align-items:center; justify-content:center; font-size:34px; }
+  h1 { margin:0 0 6px; font-size:26px; color:#0b1e3a; }
+  .sub { color:#475569; font-size:15px; margin:0 0 18px; }
+  .urdu { direction:rtl; font-size:19px; line-height:1.9; margin:0 0 8px; }
+  .eng { font-size:15px; line-height:1.55; color:#334155; margin:0 0 20px; }
+  #openBtn { display:block; width:100%; padding:18px 14px; border-radius:16px; background:#059669; color:#fff;
+             font-size:21px; font-weight:800; text-decoration:none; }
+  #openBtn:active { background:#047857; }
+  .urduBtn { display:block; direction:rtl; font-size:19px; font-weight:700; margin-bottom:2px; }
+  .note { margin-top:18px; background:#fffbeb; border:1px solid #fcd34d; border-radius:14px; padding:13px 14px; text-align:left; }
+  .note .urdu { font-size:16px; margin:0 0 4px; }
+  .note .eng { font-size:13.5px; margin:0; }
+  #missing { display:none; margin-top:16px; background:#fef2f2; border:1px solid #fca5a5; border-radius:14px; padding:13px 14px; }
+  #missing .urdu { font-size:16px; margin:0 0 4px; }
+  #missing .eng { font-size:13.5px; margin:0; }
+  .foot { margin-top:16px; font-size:12px; color:#94a3b8; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge">💬</div>
+    <h1>R-S-M-S Parent App</h1>
+    <p class="sub">School / Academy</p>
+
+    <p class="urdu">ایپ کھل رہی ہے… اگر خود نہ کھلے تو نیچے والا بٹن دبائیں۔ کوئی کوڈ یا نمبر نہیں لکھنا۔</p>
+    <p class="eng">Opening the app… If it does not open by itself, tap the button below. No code or number to type.</p>
+
+    <a id="openBtn" href="#">
+      <span class="urduBtn">ایپ کھولیں</span>
+      Open App
+    </a>
+
+    <div class="note">
+      <p class="urdu">ایپ ابھی موبائل میں نہیں ہے؟ پہلے اسکول / اکیڈمی سے R-S-M-S Parent App منگوا کر انسٹال کریں، پھر یہی لنک دوبارہ دبائیں۔</p>
+      <p class="eng">App not installed yet? First ask your school/academy to share the R-S-M-S Parent App, install it, then tap this same link again.</p>
+    </div>
+
+    <div id="missing">
+      <p class="urdu">لنک مکمل نہیں ہے۔ ادارے سے نیا لنک منگوائیں۔</p>
+      <p class="eng">This link is incomplete. Please ask your school/academy to share a new link.</p>
+    </div>
+
+    <p class="foot">R-S-M-S Parent App</p>
+  </main>
+
+<script>
+(function () {
+  // Token/config live in the #hash so they are never sent to the web server.
+  var raw = (location.hash || '').replace(/^#/, '');
+  if (!raw) raw = (location.search || '').replace(/^\?/, '');
+  var p = new URLSearchParams(raw);
+  var t = p.get('t') || '';
+  var c = p.get('c') || '';
+  var btn = document.getElementById('openBtn');
+  if (!t || !c) {
+    document.getElementById('missing').style.display = 'block';
+    btn.style.opacity = '0.45';
+    btn.removeAttribute('href');
+    return;
+  }
+  var deep = 'raza-parent://link?t=' + encodeURIComponent(t) + '&c=' + encodeURIComponent(c);
+  btn.href = deep;
+  // Try to open the installed app automatically; the big button stays as fallback.
+  setTimeout(function () { location.href = deep; }, 700);
+})();
+</script>
+</body>
+</html>
